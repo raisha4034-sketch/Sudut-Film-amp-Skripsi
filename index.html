@@ -3,36 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Presentasi Interaktif: Vektor & Cosine Similarity</title>
+  <title>Presentasi Aljabar Linear — Vektor & Cosine Similarity</title>
   <style>
     :root {
-      --bg-page: #f0f5fc;
+      --bg-page: #f4f7fb;
       --bg-card: #ffffff;
       --primary: #2563eb;
-      --primary-hover: #1d4ed8;
+      --primary-dark: #1d4ed8;
       --indigo: #4f46e5;
       --indigo-soft: #eef2ff;
-      --blue-soft: #e0ecff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
+      --blue-soft: #eff6ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
       --border: #cbd5e1;
       --success: #059669;
       --success-soft: #ecfdf5;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
-      --danger: #dc2626;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 16px 36px rgba(37, 99, 235, 0.08);
-      --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: var(--font-family);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
     body {
@@ -41,14 +33,8 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      user-select: none;
     }
 
-    /* Fullscreen indicator */
-    body:-webkit-full-screen { width: 100vw; height: 100vh; }
-
-    /* Top Progress */
     .progress-container {
       width: 100%;
       height: 6px;
@@ -56,26 +42,25 @@
       position: fixed;
       top: 0;
       left: 0;
-      z-index: 100;
+      z-index: 50;
+      pointer-events: none;
     }
 
     .progress-bar {
       height: 100%;
       width: 14.28%;
       background: linear-gradient(90deg, var(--primary), var(--indigo));
-      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: width 0.3s ease;
     }
 
-    /* Top Header */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 32px;
+      padding: 14px 32px;
       background: var(--bg-card);
       border-bottom: 1px solid #e2e8f0;
       margin-top: 6px;
-      z-index: 50;
     }
 
     .badge-course {
@@ -85,288 +70,177 @@
       font-size: 0.85rem;
       padding: 6px 14px;
       border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .speaker-tag {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       font-weight: 600;
-      background: #f1f5f9;
-      padding: 6px 12px;
-      border-radius: 8px;
     }
 
-    /* Presentation Area */
     main {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 32px 88px;
-      position: relative;
+      padding: 24px 24px 96px;
     }
 
     .slide {
       display: none;
       width: 100%;
-      max-width: 1160px;
+      max-width: 1100px;
       background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      padding: 32px 40px;
-      box-shadow: var(--shadow-lg);
+      border-radius: 20px;
+      padding: 34px 40px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
       border: 1px solid #e2e8f0;
-      position: absolute;
-      opacity: 0;
-      transform: scale(0.95) translateY(20px);
-      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-      pointer-events: none;
     }
 
     .slide.active {
       display: block;
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      pointer-events: auto;
-      position: relative;
-    }
-
-    /* Cute Decorative Elements */
-    .slide-decor {
-      position: absolute;
-      font-size: 1.5rem;
-      opacity: 0.15;
-      pointer-events: none;
     }
 
     .slide-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       color: var(--indigo);
       font-weight: 700;
       text-transform: uppercase;
-      font-size: 0.8rem;
-      letter-spacing: 1px;
-      background: var(--indigo-soft);
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
+      font-size: 0.82rem;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
     }
 
     h1 {
-      font-size: 2.1rem;
+      font-size: 2.2rem;
       line-height: 1.25;
-      color: var(--text-main);
-      margin-bottom: 12px;
-      font-weight: 800;
+      margin-bottom: 14px;
     }
 
     h2 {
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       line-height: 1.25;
-      color: var(--text-main);
-      margin-bottom: 8px;
-      font-weight: 800;
+      margin-bottom: 10px;
     }
 
     .subtitle {
       font-size: 1.05rem;
       color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 20px;
+      line-height: 1.6;
+      margin-bottom: 22px;
     }
 
-    /* Buttons */
+    button {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
       border: none;
-      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: 0.2s;
     }
-
-    .btn:active { transform: scale(0.95); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--indigo));
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
     .btn-outline {
       background: #ffffff;
       color: var(--text-main);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
     }
 
-    .btn-outline:hover {
+    .btn-outline:hover:not(:disabled) {
       border-color: var(--primary);
       color: var(--primary);
       background: var(--blue-soft);
     }
 
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
     .btn-chip {
-      padding: 6px 14px;
-      font-size: 0.85rem;
+      padding: 7px 14px;
+      font-size: 0.88rem;
       border-radius: 999px;
       background: var(--indigo-soft);
       color: var(--indigo);
-      border: 1.5px solid #c7d2fe;
-      cursor: pointer;
+      border: 1px solid #c7d2fe;
       font-weight: 600;
-      transition: 0.2s;
     }
 
     .btn-chip:hover, .btn-chip.active {
       background: var(--indigo);
       color: #ffffff;
-      transform: scale(1.05);
     }
 
-    /* SLIDE 1: Team Grid with Edit functionality */
+    /* Slide 1 */
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
-      margin: 18px 0 24px;
+      margin: 22px 0 28px;
     }
 
     .member-card {
-      background: #fafcff;
-      border: 2px solid #e2e8f0;
-      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
       padding: 14px;
-      text-align: center;
-      transition: all 0.3s;
-      position: relative;
-    }
-
-    .member-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.06);
-    }
-
-    .avatar-circle {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--blue-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      margin: 0 auto 10px;
-      border: 2px solid #bfdbfe;
+      border-top: 4px solid var(--primary);
     }
 
     .member-role {
-      font-size: 0.72rem;
-      font-weight: 800;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--indigo);
-      text-transform: uppercase;
       margin-bottom: 4px;
     }
 
     .member-name {
       font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--text-main);
+      font-size: 0.98rem;
     }
 
     .member-nim {
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
-    .btn-edit-member {
-      background: transparent;
-      border: none;
-      color: var(--primary);
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .btn-edit-member:hover { text-decoration: underline; }
-
-    /* Edit Modal */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.4);
-      backdrop-filter: blur(4px);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-card {
-      background: white;
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      width: 90%;
-      max-width: 400px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-      animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes modalPop {
-      from { transform: scale(0.9); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .modal-input {
-      width: 100%;
-      padding: 10px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 12px;
-      font-size: 0.95rem;
-    }
-
-    /* SLIDE 2: Interactive Problem Cards */
+    /* Slide 2 */
     .cards-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
-      margin-top: 14px;
     }
 
     .problem-card {
-      background: var(--bg-card);
-      border: 2px solid #e2e8f0;
-      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
       padding: 22px;
       cursor: pointer;
-      transition: all 0.25s ease;
-      position: relative;
+      transition: 0.2s;
     }
 
     .problem-card:hover {
       border-color: var(--primary);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.06);
     }
 
     .problem-card.selected {
@@ -376,122 +250,117 @@
 
     .problem-icon {
       font-size: 2rem;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .problem-title {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .problem-hint {
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       color: var(--primary);
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
     }
 
     .problem-detail {
       display: none;
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1.5px dashed #bfdbfe;
-      color: var(--text-main);
-      line-height: 1.5;
-      font-size: 0.92rem;
+      border-top: 1px dashed #93c5fd;
+      line-height: 1.6;
+      font-size: 0.95rem;
     }
 
-    .problem-card.selected .problem-detail { display: block; }
-    .problem-card.selected .problem-hint { display: none; }
+    .problem-card.selected .problem-detail {
+      display: block;
+    }
 
-    /* SLIDE 3: Text to Vector Pipeline */
-    .pipeline-container {
-      margin-top: 14px;
+    .problem-card.selected .problem-hint {
+      display: none;
+    }
+
+    /* Slide 3 */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
     }
 
     .pipeline-grid {
       display: grid;
-      grid-template-columns: 1fr 1.1fr 1fr;
-      gap: 16px;
-      margin-top: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
     }
 
     .stage-box {
-      background: #fafcff;
-      border: 2px solid #cbd5e1;
-      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
       padding: 16px;
-      min-height: 220px;
-      transition: all 0.4s;
-    }
-
-    .stage-box.active-stage {
-      border-color: var(--primary);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
-      background: white;
+      min-height: 200px;
     }
 
     .stage-title {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--indigo);
       margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .step-num {
       background: var(--indigo);
-      color: white;
+      color: #fff;
       width: 22px;
       height: 22px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 800;
+      font-size: 0.78rem;
     }
 
     .token-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      line-height: 1.6;
+      gap: 6px;
     }
 
     .word-keep {
       background: #dbeafe;
       color: #1e40af;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.85rem;
+      font-weight: 600;
+      font-size: 0.88rem;
     }
 
     .word-stop {
       background: #fee2e2;
       color: #991b1b;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       text-decoration: line-through;
-      opacity: 0.6;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
 
     table.tfidf-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.8rem;
+      font-size: 0.88rem;
     }
 
     table.tfidf-table th, table.tfidf-table td {
       border: 1px solid #cbd5e1;
-      padding: 5px 8px;
+      padding: 6px 9px;
       text-align: left;
     }
 
@@ -503,15 +372,14 @@
     .vector-bracket {
       background: #0f172a;
       color: #38bdf8;
-      font-family: 'Consolas', monospace;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      margin-top: 6px;
+      font-family: Consolas, monospace;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 0.92rem;
       word-break: break-all;
     }
 
-    /* SLIDE 4: Cosine Simulator */
+    /* Slide 4 */
     .cosine-layout {
       display: grid;
       grid-template-columns: 340px 1fr;
@@ -520,9 +388,9 @@
     }
 
     .canvas-box {
-      background: #fafcff;
-      border: 2px solid #cbd5e1;
-      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
       padding: 10px;
       display: flex;
       justify-content: center;
@@ -533,20 +401,16 @@
       align-items: center;
       justify-content: space-between;
       background: var(--indigo-soft);
-      border: 2px solid #c7d2fe;
+      border: 1.5px solid #c7d2fe;
       padding: 14px 20px;
-      border-radius: var(--radius-md);
-      margin-bottom: 14px;
+      border-radius: 14px;
+      margin-bottom: 16px;
     }
 
     .score-big {
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       font-weight: 800;
       color: var(--indigo);
-    }
-
-    .mood-emoji {
-      font-size: 2rem;
     }
 
     input[type="range"] {
@@ -556,25 +420,36 @@
       cursor: pointer;
     }
 
-    /* SLIDE 5: 4-Step Flow */
+    .concept-note {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Slide 5 */
     .flow-steps {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin: 14px 0;
+      margin: 18px 0;
     }
 
     .flow-btn {
       background: var(--bg-page);
       border: 2px solid #cbd5e1;
-      border-radius: var(--radius-md);
-      padding: 14px 10px;
+      border-radius: 12px;
+      padding: 14px 12px;
       text-align: left;
-      cursor: pointer;
-      transition: all 0.2s;
     }
 
-    .flow-btn:hover { border-color: var(--primary); }
+    .flow-btn:hover {
+      border-color: var(--primary);
+    }
+
     .flow-btn.active {
       background: var(--primary);
       border-color: var(--primary);
@@ -582,51 +457,52 @@
     }
 
     .flow-btn .num {
-      font-size: 0.7rem;
-      font-weight: 800;
-      opacity: 0.85;
-      margin-bottom: 3px;
+      font-size: 0.76rem;
+      font-weight: 700;
       display: block;
+      margin-bottom: 4px;
     }
 
-    .flow-btn .label { font-weight: 700; font-size: 0.9rem; }
+    .flow-btn .label {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
 
     .flow-detail-panel {
       background: var(--blue-soft);
-      border: 2px solid #bfdbfe;
-      border-radius: var(--radius-md);
-      padding: 18px 22px;
-      line-height: 1.55;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 20px 24px;
+      line-height: 1.65;
     }
 
-    /* SLIDE 6: Live Demo */
+    /* Slide 6 */
     .demo-layout {
       display: grid;
-      grid-template-columns: 1.3fr 0.8fr;
-      gap: 20px;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 22px;
     }
 
     .search-box {
       display: flex;
       gap: 8px;
-      margin: 8px 0;
+      margin: 10px 0;
     }
 
     .search-box input {
       flex: 1;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
+      font-size: 0.98rem;
     }
 
     .movie-result {
-      background: #fafcff;
+      background: var(--bg-page);
       border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-top: 8px;
+      border-radius: 12px;
+      padding: 11px 15px;
+      margin-top: 9px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -638,54 +514,60 @@
       color: var(--success);
       border: 1px solid #a7f3d0;
       font-weight: 800;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .metrics-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .metric-card {
       background: var(--indigo-soft);
       border: 1px solid #c7d2fe;
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
+      border-radius: 12px;
+      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
     }
 
     .metric-val {
-      font-size: 1.6rem;
+      font-size: 1.8rem;
       font-weight: 800;
       color: var(--indigo);
     }
 
-    /* SLIDE 7: Summary & Q&A */
+    /* Slide 7 */
     .domain-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin: 14px 0 18px;
+      margin: 18px 0 22px;
     }
 
     .domain-card {
-      background: #fafcff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: var(--radius-md);
-      padding: 14px;
+      background: var(--bg-page);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
       text-align: center;
     }
 
     .domain-card .icon {
       font-size: 1.8rem;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .closing-box {
       background: linear-gradient(135deg, var(--blue-soft), var(--indigo-soft));
-      border: 2px solid #c7d2fe;
-      border-radius: var(--radius-md);
-      padding: 18px 24px;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 20px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -693,7 +575,7 @@
       gap: 14px;
     }
 
-    /* Footer Navigation */
+    /* Bottom Footer */
     footer {
       position: fixed;
       bottom: 0;
@@ -701,334 +583,680 @@
       width: 100%;
       background: var(--bg-card);
       border-top: 1px solid #e2e8f0;
-      padding: 10px 32px;
+      padding: 12px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 90;
+      z-index: 100;
     }
 
     .slide-counter {
       font-weight: 700;
-      color: var(--text-main);
       background: var(--bg-page);
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       border: 1px solid #cbd5e1;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
-
-    .footer-center {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-fs {
-      background: #f1f5f9;
-      color: var(--text-main);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-fs:hover { background: #e2e8f0; }
 
     @media (max-width: 860px) {
-      .team-grid { grid-template-columns: repeat(2, 1fr); }
       .cards-2col, .pipeline-grid, .cosine-layout, .flow-steps, .demo-layout, .domain-grid {
         grid-template-columns: 1fr;
       }
-      .slide { padding: 20px; }
-      h1 { font-size: 1.6rem; }
-      h2 { font-size: 1.35rem; }
+      .slide { padding: 22px 18px; }
+      h1 { font-size: 1.65rem; }
+      h2 { font-size: 1.4rem; }
     }
   </style>
 </head>
-<body id="presentationBody">
+<body>
 
-  <!-- Progress Bar -->
   <div class="progress-container">
     <div class="progress-bar" id="progressBar"></div>
   </div>
 
-  <!-- Header -->
   <header>
-    <div class="badge-course">✏️ Aljabar Linear • Sistem Informasi</div>
+    <div class="badge-course">Aljabar Linear • Sistem Informasi</div>
     <div class="speaker-tag" id="speakerBadge">Pembicara 1 — Judul & Tim</div>
   </header>
 
   <main>
-    <!-- ==================== SLIDE 1 ==================== -->
+    <!-- SLIDE 1 -->
     <section class="slide active" id="slide-1">
-      <div class="slide-decor" style="top:20px; right:30px;">📐</div>
-      <div class="slide-decor" style="bottom:40px; left:20px;">📈</div>
-      <div class="slide-kicker">✨ Tugas Kelompok • Aljabar Linear Terapan</div>
+      <div class="slide-kicker">Presentasi Kelompok • Studi Kasus & Demo Interaktif</div>
       <h1>Peran Vektor dan Cosine Similarity dalam Sistem Rekomendasi di Sistem Informasi</h1>
       <p class="subtitle">
-        Bagaimana konsep matriks, vektor, dan sudut antar-garis di kelas Aljabar Linear bisa membantu aplikasi menebak film favorit hingga mencari referensi skripsi secara otomatis.
+        Bagaimana konsep matriks, vektor, dan sudut antar-garis yang dipelajari di kelas membantu aplikasi menebak film favorit hingga mencari referensi tugas akhir secara otomatis.
       </p>
 
       <div class="team-grid">
-        <div class="member-card" id="card-1">
-          <div class="avatar-circle">👦</div>
-          <div class="member-role">Pembicara 1</div>
-          <div class="member-name" id="name-1">Andra Pratama</div>
-          <div class="member-nim" id="nim-1">NIM: 10224001</div>
-          <button class="btn-edit-member" onclick="openEditModal(1)">Edit ✎</button>
+        <div class="member-card">
+          <div class="member-role">Anggota 1 (Slide 1–2)</div>
+          <div class="member-name">[Nama Anggota 1]</div>
+          <div class="member-nim">NIM: [NIM Anggota 1]</div>
         </div>
-        <div class="member-card" id="card-2">
-          <div class="avatar-circle">👧</div>
-          <div class="member-role">Pembicara 2</div>
-          <div class="member-name" id="name-2">Siti Nurhaliza</div>
-          <div class="member-nim" id="nim-2">NIM: 10224002</div>
-          <button class="btn-edit-member" onclick="openEditModal(2)">Edit ✎</button>
+        <div class="member-card">
+          <div class="member-role">Anggota 2 (Slide 3)</div>
+          <div class="member-name">[Nama Anggota 2]</div>
+          <div class="member-nim">NIM: [NIM Anggota 2]</div>
         </div>
-        <div class="member-card" id="card-3">
-          <div class="avatar-circle">👦</div>
-          <div class="member-role">Pembicara 3</div>
-          <div class="member-name" id="name-3">Budi Santoso</div>
-          <div class="member-nim" id="nim-3">NIM: 10224003</div>
-          <button class="btn-edit-member" onclick="openEditModal(3)">Edit ✎</button>
+        <div class="member-card">
+          <div class="member-role">Anggota 3 (Slide 4)</div>
+          <div class="member-name">[Nama Anggota 3]</div>
+          <div class="member-nim">NIM: [NIM Anggota 3]</div>
         </div>
-        <div class="member-card" id="card-4">
-          <div class="avatar-circle">👧</div>
-          <div class="member-role">Pembicara 4</div>
-          <div class="member-name" id="name-4">Dewi Lestari</div>
-          <div class="member-nim" id="nim-4">NIM: 10224004</div>
-          <button class="btn-edit-member" onclick="openEditModal(4)">Edit ✎</button>
+        <div class="member-card">
+          <div class="member-role">Anggota 4 (Slide 5)</div>
+          <div class="member-name">[Nama Anggota 4]</div>
+          <div class="member-nim">NIM: [NIM Anggota 4]</div>
         </div>
-        <div class="member-card" id="card-5">
-          <div class="avatar-circle">👦</div>
-          <div class="member-role">Pembicara 5</div>
-          <div class="member-name" id="name-5">Rian Hidayat</div>
-          <div class="member-nim" id="nim-5">NIM: 10224005</div>
-          <button class="btn-edit-member" onclick="openEditModal(5)">Edit ✎</button>
+        <div class="member-card">
+          <div class="member-role">Anggota 5 (Slide 6–7)</div>
+          <div class="member-name">[Nama Anggota 5]</div>
+          <div class="member-nim">NIM: [NIM Anggota 5]</div>
         </div>
       </div>
 
-      <div style="display:flex; gap:12px;">
-        <button class="btn btn-primary" onclick="goToSlide(2)">Mulai Presentasi ▶</button>
-        <button class="btn btn-outline" onclick="toggleFullscreen()">⛶ Fullscreen (Layar Penuh)</button>
-      </div>
+      <button type="button" class="btn btn-primary" id="startBtn">
+        Mulai Presentasi →
+      </button>
     </section>
 
-    <!-- ==================== SLIDE 2 ==================== -->
+    <!-- SLIDE 2 -->
     <section class="slide" id="slide-2">
-      <div class="slide-kicker">Slide 2 • Masalah Sehari-hari</div>
+      <div class="slide-kicker">Slide 2 • Latar Belakang Masalah</div>
       <h2>Kenapa Sistem Informasi Butuh Sistem Rekomendasi?</h2>
-      <p class="subtitle">Klik dua situasi sehari-hari di bawah ini untuk melihat masalah <em>information overload</em> dan peran Aljabar Linear:</p>
+      <p class="subtitle">Klik dua kartu di bawah ini untuk melihat penjelasan masalah dan solusinya.</p>
 
       <div class="cards-2col">
-        <div class="problem-card" onclick="toggleProblem(this)">
+        <div class="problem-card" id="cardProblem1">
           <div class="problem-icon">🎬</div>
           <div class="problem-title">Bingung Pilih Film di Streaming</div>
-          <div class="problem-hint">👆 Klik untuk melihat tantangan</div>
+          <div class="problem-hint">👆 Klik kartu ini untuk membuka penjelasan</div>
           <div class="problem-detail">
-            <strong>Masalah:</strong> Platform streaming punya puluhan ribu judul film. Mencari manual membuat pengguna lelah.<br><br>
-            <strong>Solusi Sistem Informasi:</strong> Sistem membaca sinopsis film, mengubahnya menjadi <strong>vektor angka</strong>, lalu mencocokkan kemiripan dengan riwayat tontonan secara instan!
+            <strong>Masalah:</strong> Ribuan judul film membuat pengguna bingung memilih tontonan yang cocok.<br><br>
+            <strong>Solusi Sistem Informasi:</strong> Sistem mengubah sinopsis dan riwayat tontonan menjadi <strong>vektor angka</strong>, lalu langsung menyodorkan film dengan kemiripan cerita tertinggi.
           </div>
         </div>
 
-        <div class="problem-card" onclick="toggleProblem(this)">
+        <div class="problem-card" id="cardProblem2">
           <div class="problem-icon">📚</div>
-          <div class="problem-title">Susah Cari Referensi Skripsi di Kampus</div>
-          <div class="problem-hint">👆 Klik untuk melihat tantangan</div>
+          <div class="problem-title">Susah Cari Topik Tugas Akhir di Repositori Kampus</div>
+          <div class="problem-hint">👆 Klik kartu ini untuk membuka penjelasan</div>
           <div class="problem-detail">
-            <strong>Masalah:</strong> Mahasiswa kesulitan mencari referensi skripsi karena pencarian kata kunci kaku sering terlewat jika istilahnya berbeda sedikit.<br><br>
-            <strong>Solusi Sistem Informasi:</strong> Repositori menghitung kesamaan makna abstrak menggunakan <strong>matriks TF-IDF & Cosine Similarity</strong> agar referensi relevan langsung terurut rapi.
+            <strong>Masalah:</strong> Pencarian kata kunci biasa sering meleset saat mahasiswa mencari referensi skripsi terdahulu.<br><br>
+            <strong>Solusi Sistem Informasi:</strong> Repositori menghitung kemiripan abstrak memakai <strong>Matriks TF-IDF dan Cosine Similarity</strong> sehingga referensi paling relevan langsung muncul di urutan teratas.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 3 ==================== -->
+    <!-- SLIDE 3 -->
     <section class="slide" id="slide-3">
-      <div class="slide-kicker">Slide 3 • Transformasi Aljabar</div>
-      <h2>Simulasi Interaktif: Transformasi Teks Menjadi Vektor</h2>
-      <p class="subtitle">Bagaimana kalimat bahasa manusia bertransformasi menjadi baris angka & panah vektor di komputer:</p>
+      <div class="slide-kicker">Slide 3 • Representasi Data Teks</div>
+      <h2>Simulasi Interaktif: Mengubah Teks Menjadi Vektor</h2>
+      <p class="subtitle">Pilih contoh kalimat, lalu klik tombol <strong>"Proses ke Vektor"</strong> untuk melihat 3 tahap perubahannya.</p>
 
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;">
-        <span style="font-weight:700; font-size:0.85rem;">Pilih Kalimat:</span>
-        <button class="btn-chip active" onclick="selectSentence(0, this)">Topik 1: Skripsi Kampus</button>
-        <button class="btn-chip" onclick="selectSentence(1, this)">Topik 2: Film Sci-Fi</button>
-        <button class="btn-chip" onclick="selectSentence(2, this)">Topik 3: Laptop Gaming</button>
-        <button class="btn btn-primary" style="margin-left:auto; padding:6px 14px;" onclick="runTransformationAnimation()">⚙️ Proses Transformasi</button>
+      <div class="preset-row">
+        <span style="font-weight:600; font-size:0.9rem;">Pilih Kalimat:</span>
+        <button type="button" class="btn-chip active" data-sentence="0">Kalimat 1 (Skripsi)</button>
+        <button type="button" class="btn-chip" data-sentence="1">Kalimat 2 (Film Sci-Fi)</button>
+        <button type="button" class="btn-chip" data-sentence="2">Kalimat 3 (E-Commerce)</button>
+        <button type="button" class="btn btn-primary" id="processVecBtn" style="margin-left:auto;">⚙️ Proses ke Vektor</button>
       </div>
 
-      <div style="background: var(--blue-soft); padding: 10px 14px; border-radius: 10px; border: 1px solid #bfdbfe; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px;" id="selectedSentenceBox">
+      <div style="background: var(--blue-soft); padding: 11px 15px; border-radius: 10px; border: 1px solid #bfdbfe; font-weight: 600;" id="selectedSentenceBox">
         "Sistem rekomendasi tugas akhir di perpustakaan kampus"
       </div>
 
       <div class="pipeline-grid">
-        <div class="stage-box" id="stage-box-1">
+        <div class="stage-box">
           <div class="stage-title"><span class="step-num">1</span> Hapus Kata Hubung (Stop Words)</div>
-          <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">Kata umum (di, yang, dan, dll.) dicoret karena tidak memiliki makna spesifik.</p>
-          <div class="token-wrap" id="stage1Output">
-            <span style="color:var(--text-muted); font-size:0.85rem;">Klik "Proses Transformasi" untuk mulai...</span>
-          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Kata hubung umum dicoret agar tersisa kata kunci bermakna.</p>
+          <div class="token-wrap" id="stage1Output"></div>
         </div>
 
-        <div class="stage-box" id="stage-box-2">
-          <div class="stage-title"><span class="step-num">2</span> Menjadi Matriks Bobot TF-IDF</div>
-          <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">Setiap kata unik diberikan bobot frekuensi & kelangkaan numerik.</p>
-          <div id="stage2Output">
-            <span style="color:var(--text-muted); font-size:0.85rem;">Menunggu tahap 1...</span>
-          </div>
+        <div class="stage-box">
+          <div class="stage-title"><span class="step-num">2</span> Matriks Bobot (TF-IDF)</div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Kata penting diubah menjadi angka bobot numerik.</p>
+          <div id="stage2Output"></div>
         </div>
 
-        <div class="stage-box" id="stage-box-3">
+        <div class="stage-box">
           <div class="stage-title"><span class="step-num">3</span> Jadi Panah Vektor</div>
-          <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">Baris angka disusun menjadi koordinat panah vektor multidimensi:</p>
-          <div id="stage3Output">
-            <span style="color:var(--text-muted); font-size:0.85rem;">Menunggu tahap 2...</span>
-          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Baris angka menjadi titik koordinat vektor:</p>
+          <div id="stage3Output"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 4 ==================== -->
+    <!-- SLIDE 4 -->
     <section class="slide" id="slide-4">
-      <div class="slide-kicker">Slide 4 • Geometri Aljabar Linear</div>
+      <div class="slide-kicker">Slide 4 • Intuisi Geometri Aljabar Linear</div>
       <h2>Cosine Similarity Tanpa Pusing Rumus</h2>
-      <p class="subtitle">Makin sempit sudut (θ) di antara dua panah vektor, makin mirip topiknya!</p>
+      <p class="subtitle">Geser slider sudut atau klik tombol preset untuk melihat bagaimana sudut (θ) menentukan skor kemiripan.</p>
 
       <div class="cosine-layout">
         <div class="canvas-box">
-          <canvas id="vectorCanvas" width="320" height="260"></canvas>
+          <canvas id="vectorCanvas" width="310" height="290"></canvas>
         </div>
 
         <div>
           <div class="score-banner">
             <div>
-              <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">SKOR KEMIRIPAN (COSINE SIMILARITY)</div>
-              <div id="similarityLabel" style="font-weight:700; color:var(--success); margin-top:2px;">Sangat Mirip (Hampir Berimpit)</div>
+              <div style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">SKOR KEMIRIPAN (COSINE SIMILARITY)</div>
+              <div id="similarityLabel" style="font-weight:700; color:var(--success); margin-top:4px;">Sangat Mirip (Arah Hampir Berimpit)</div>
             </div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span class="mood-emoji" id="moodEmoji">😍</span>
-              <div class="score-big" id="similarityScore">98%</div>
-            </div>
+            <div class="score-big" id="similarityScore">98%</div>
           </div>
 
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <button class="btn-chip" onclick="setAngle(10)">🎯 Sangat Mirip (10°)</button>
-            <button class="btn-chip" onclick="setAngle(45)">⚖️ Cukup Mirip (45°)</button>
-            <button class="btn-chip" onclick="setAngle(85)">↔️ Beda Jauh (85°)</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button type="button" class="btn-chip" data-angle="10">🎯 Sangat Mirip (10°)</button>
+            <button type="button" class="btn-chip" data-angle="45">⚖️ Cukup Mirip (45°)</button>
+            <button type="button" class="btn-chip" data-angle="85">↔️ Beda Jauh (85°)</button>
           </div>
 
-          <label style="font-weight:700; font-size:0.9rem; display:block; margin-bottom:4px;">
+          <label for="angleSlider" style="font-weight:600; font-size:0.94rem;">
             Geser Sudut Antar Vektor: <span id="angleDisplay" style="color:var(--indigo);">10°</span>
           </label>
-          <input type="range" id="angleSlider" min="0" max="90" value="10" oninput="updateVectorAngle(this.value)" />
+          <input type="range" id="angleSlider" min="0" max="90" value="10" />
 
-          <div style="background:#f8fafc; border-left:4px solid var(--primary); padding:10px 14px; border-radius:0 10px 10px 0; font-size:0.85rem; line-height:1.5; color:var(--text-muted);">
-            <strong>Bagaimana komputer menghitungnya?</strong><br>
-            Komputer menghitung <strong>Dot Product (perkalian titik)</strong> antara Vektor A & B, lalu membaginya dengan <strong>panjang masing-masing vektor</strong>. Hasilnya selalu antara <strong>0% (tegak lurus)</strong> hingga <strong>100% (searah)</strong>.
+          <div class="concept-note">
+            <strong>Di balik layar:</strong> Sistem menghitung <strong>Dot Product (perkalian titik)</strong> antara Vektor A dan Vektor B, lalu membaginya dengan perkalian <strong>panjang masing-masing vektor</strong>. Hasilnya selalu rapi antara <strong>0% (tegak lurus / beda topik)</strong> sampai <strong>100% (searah / sangat mirip)</strong>.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 5 ==================== -->
+    <!-- SLIDE 5 -->
     <section class="slide" id="slide-5">
-      <div class="slide-kicker">Slide 5 • Studi Kasus 1 (Akademik)</div>
-      <h2>Rekomendasi Tugas Akhir di Repositori Kampus</h2>
-      <p class="subtitle">Berdasarkan penelitian <strong>Pratomo & Utami (2026, Jurnal AITI)</strong>. Klik langkah untuk melihat detailnya:</p>
+      <div class="slide-kicker">Slide 5 • Studi Kasus 1 (Bidang Akademik)</div>
+      <h2>Rekomendasi Topik Tugas Akhir di Repositori Kampus</h2>
+      <p class="subtitle">Berdasarkan penelitian <strong>Pratomo & Utami (2026, Jurnal AITI)</strong>. Klik langkah 1 sampai 4 untuk melihat alurnya.</p>
 
       <div class="flow-steps">
-        <button class="flow-btn active" onclick="selectFlow(0, this)">
+        <button type="button" class="flow-btn active" data-flow="0">
           <span class="num">LANGKAH 1</span>
-          <span class="label">Ambil via OAI-PMH</span>
+          <span class="label">Ambil Data via OAI-PMH</span>
         </button>
-        <button class="flow-btn" onclick="selectFlow(1, this)">
+        <button type="button" class="flow-btn" data-flow="1">
           <span class="num">LANGKAH 2</span>
-          <span class="label">Hapus Stop Words</span>
+          <span class="label">Hapus Stop Words ID</span>
         </button>
-        <button class="flow-btn" onclick="selectFlow(2, this)">
+        <button type="button" class="flow-btn" data-flow="2">
           <span class="num">LANGKAH 3</span>
-          <span class="label">Matriks TF-IDF</span>
+          <span class="label">Susun Matriks TF-IDF</span>
         </button>
-        <button class="flow-btn" onclick="selectFlow(3, this)">
+        <button type="button" class="flow-btn" data-flow="3">
           <span class="num">LANGKAH 4</span>
-          <span class="label">Cosine Similarity</span>
+          <span class="label">Hitung Cosine Similarity</span>
         </button>
       </div>
 
-      <div class="flow-detail-panel" id="flowDetailPanel">
-        <h3 style="color:var(--primary-dark); margin-bottom:6px; font-size:1.05rem;">1. Panen Metadata Otomatis lewat OAI-PMH</h3>
-        <p style="font-size:0.9rem;">Sistem menarik judul, kata kunci, dan abstrak ribuan dokumen tugas akhir dari server repositori kampus secara otomatis menggunakan protokol OAI-PMH secara berkala.</p>
-      </div>
+      <div class="flow-detail-panel" id="flowDetailPanel"></div>
     </section>
 
-    <!-- ==================== SLIDE 6 ==================== -->
+    <!-- SLIDE 6 -->
     <section class="slide" id="slide-6">
-      <div class="slide-kicker">Slide 6 • Live Demo & Studi Kasus 2</div>
-      <h2>Live Demo: Rekomendasi Film Berdasarkan Kata Kunci</h2>
-      <p class="subtitle">Metode Penelitian <strong>Irabela & Norhikmah (2026, Jurnal Sistem Cerdas)</strong>:</p>
+      <div class="slide-kicker">Slide 6 • Studi Kasus 2 (Hiburan & Streaming)</div>
+      <h2>Live Demo: Sistem Rekomendasi Film Real-Time</h2>
+      <p class="subtitle">Mengacu pada penelitian <strong>Irabela & Norhikmah (2026, Jurnal Sistem Cerdas)</strong>. Ketik tema film atau klik contoh keyword!</p>
 
       <div class="demo-layout">
         <div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
-            <span style="font-size:0.8rem; font-weight:700;">Contoh pencarian:</span>
-            <button class="btn-chip" onclick="quickMovieSearch('sci-fi luar angkasa')">🚀 sci-fi luar angkasa</button>
-            <button class="btn-chip" onclick="quickMovieSearch('aksi detektif misteri')">🕵️ aksi detektif</button>
-            <button class="btn-chip" onclick="quickMovieSearch('animasi keluarga petualangan')">🐉 animasi keluarga</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span style="font-size:0.84rem; font-weight:700; color:var(--text-muted);">Contoh cepat:</span>
+            <button type="button" class="btn-chip" data-movie="sci-fi luar angkasa">🚀 sci-fi luar angkasa</button>
+            <button type="button" class="btn-chip" data-movie="aksi detektif">🕵️ aksi detektif</button>
+            <button type="button" class="btn-chip" data-movie="animasi keluarga petualangan">🐉 animasi keluarga</button>
           </div>
 
           <div class="search-box">
-            <input type="text" id="movieQuery" value="sci-fi luar angkasa" placeholder="Ketik tema film yang kamu cari..." onkeyup="if(event.key==='Enter') runMovieDemo()" />
-            <button class="btn btn-primary" onclick="runMovieDemo()">Cari Film ▶</button>
+            <input type="text" id="movieQuery" value="sci-fi luar angkasa" placeholder="Ketik kata kunci tema film..." />
+            <button type="button" class="btn btn-primary" id="searchMovieBtn">Cari Film</button>
           </div>
 
-          <div id="queryVectorPreview" style="font-size:0.75rem; color:var(--indigo); font-family:Consolas, monospace; margin-bottom:6px;">
-            Vektor: [0.00, 0.71, 0.71, ...]
-          </div>
-
+          <div id="queryVectorPreview" style="font-size:0.82rem; color:var(--indigo); font-family:Consolas, monospace; margin-bottom:8px;"></div>
           <div id="movieResults"></div>
         </div>
 
         <div>
-          <div style="font-weight:700; font-size:0.85rem; margin-bottom:8px; color:var(--text-main);">
-            Benchmark Akurasi Hasil Penelitian Asli:
+          <div style="font-weight:700; font-size:0.94rem; margin-bottom:10px;">
+            Hasil Evaluasi Penelitian Asli (Hybrid TF-IDF + SBERT):
           </div>
-          <div class="metric-card">
-            <div>
-              <div style="font-weight:700; font-size:0.85rem;">MAP (Mean Average Precision)</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">Ketepatan urutan teratas</div>
+          <div class="metrics-stack">
+            <div class="metric-card">
+              <div>
+                <div style="font-weight:700;">MAP (Mean Average Precision)</div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Ketepatan urutan rekomendasi teratas</div>
+              </div>
+              <div class="metric-val">0,95</div>
             </div>
-            <div class="metric-val">0,95</div>
-          </div>
-          <div class="metric-card">
-            <div>
-              <div style="font-weight:700; font-size:0.85rem;">Recall</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">Menemukan dokumen relevan</div>
+
+            <div class="metric-card">
+              <div>
+                <div style="font-weight:700;">Recall</div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Kemampuan menemukan film relevan</div>
+              </div>
+              <div class="metric-val">0,95</div>
             </div>
-            <div class="metric-val">0,95</div>
-          </div>
-          <div class="metric-card">
-            <div>
-              <div style="font-weight:700; font-size:0.85rem;">Precision</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">Kesesuaian rekomendasi</div>
+
+            <div class="metric-card">
+              <div>
+                <div style="font-weight:700;">Precision</div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Proporsi rekomendasi yang akurat</div>
+              </div>
+              <div class="metric-val">0,71</div>
             </div>
-            <div class="metric-val">0,71</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 7 ==================== -->
+    <!-- SLIDE 7 -->
     <section class="slide" id="slide-7">
-      <div class="slide-kicker">Slide 7 • Rangkuman & Penutup</div>
-      <h2>Aljabar Linear adalah Mesin Teknologi Rekomendasi Modern</h2>
+      <div class="slide-kicker">Slide 7 • Kesimpulan & Penutup</div>
+      <h2>Aljabar Linear adalah Mesin di Balik Layar Sistem Informasi</h2>
       <p class="subtitle">
-        Matriks, vektor, perkalian titik (dot product), dan panjang vektor adalah fondasi utama yang menggerakkan sistem rekomendasi:
+        Konsep dasar semester 1—<strong>matriks, vektor, dot product, dan panjang vektor</strong>—menjadi fondasi utama sistem rekomendasi modern di berbagai bidang:
       </p>
 
       <div class="domain-grid">
-        <div class="domain
+        <div class="domain-card">
+          <div class="icon">🎓</div>
+          <strong>Akademik</strong>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:5px;">Rekomendasi jurnal & tugas akhir di repositori kampus.</p>
+        </div>
+        <div class="domain-card">
+          <div class="icon">🎬</div>
+          <strong>Streaming</strong>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:5px;">Rekomendasi film, serial, dan musik sesuai selera.</p>
+        </div>
+        <div class="domain-card">
+          <div class="icon">📰</div>
+          <strong>Portal Berita</strong>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:5px;">Artikel terkait dengan topik bacaan yang sejalan.</p>
+        </div>
+        <div class="domain-card">
+          <div class="icon">🛒</div>
+          <strong>E-Commerce</strong>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:5px;">Saran produk serupa berdasarkan deskripsi barang.</p>
+        </div>
+      </div>
+
+      <div class="closing-box">
+        <div>
+          <h3 style="font-size:1.3rem; color:var(--indigo); margin-bottom:4px;">Terima Kasih Atas Perhatiannya!</h3>
+          <p style="color:var(--text-muted); font-size:0.94rem;">Ada pertanyaan? Klik tombol di samping untuk kembali mencoba Live Demo Film.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="backToDemoBtn">
+          🎬 Kembali ke Live Demo Film
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button type="button" class="btn btn-outline" id="prevBtn">← Sebelumnya</button>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="slide-counter" id="slideCounter">Slide 1 / 7</span>
+      <span style="font-size:0.84rem; color:var(--text-muted);">Gunakan panah ◀ ▶ di keyboard</span>
+    </div>
+    <button type="button" class="btn btn-primary" id="nextBtn">Selanjutnya →</button>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      let currentSlide = 1;
+      const totalSlides = 7;
+
+      const speakerMap = {
+        1: "Pembicara 1 — Judul & Tim",
+        2: "Pembicara 1 — Latar Belakang Masalah",
+        3: "Pembicara 2 — Teks Menjadi Vektor",
+        4: "Pembicara 3 — Intuisi Cosine Similarity",
+        5: "Pembicara 4 — Studi Kasus Tugas Akhir",
+        6: "Pembicara 5 — Studi Kasus & Live Demo Film",
+        7: "Pembicara 5 — Kesimpulan & Tanya Jawab"
+      };
+
+      function goToSlide(num) {
+        if (num < 1 || num > totalSlides) return;
+        currentSlide = num;
+
+        document.querySelectorAll('.slide').forEach(function (el, idx) {
+          if (idx + 1 === currentSlide) {
+            el.classList.add('active');
+          } else {
+            el.classList.remove('active');
+          }
+        });
+
+        document.getElementById('slideCounter').textContent = 'Slide ' + currentSlide + ' / ' + totalSlides;
+        document.getElementById('speakerBadge').textContent = speakerMap[currentSlide];
+        document.getElementById('progressBar').style.width = ((currentSlide / totalSlides) * 100) + '%';
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        prevBtn.disabled = (currentSlide === 1);
+        nextBtn.disabled = (currentSlide === totalSlides);
+        nextBtn.textContent = (currentSlide === totalSlides) ? 'Selesai ✓' : 'Selanjutnya →';
+
+        if (currentSlide === 4) drawVectorCanvas();
+        if (currentSlide === 6) runMovieDemo();
+      }
+
+      // Tombol Navigasi Utama
+      document.getElementById('startBtn').addEventListener('click', function () { goToSlide(2); });
+      document.getElementById('prevBtn').addEventListener('click', function () { goToSlide(currentSlide - 1); });
+      document.getElementById('nextBtn').addEventListener('click', function () { goToSlide(currentSlide + 1); });
+      document.getElementById('backToDemoBtn').addEventListener('click', function () { goToSlide(6); });
+
+      // Navigasi Keyboard
+      document.addEventListener('keydown', function (e) {
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+        if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+      });
+
+      // Slide 2: Kartu Masalah
+      document.getElementById('cardProblem1').addEventListener('click', function () {
+        this.classList.toggle('selected');
+      });
+      document.getElementById('cardProblem2').addEventListener('click', function () {
+        this.classList.toggle('selected');
+      });
+
+      // Slide 3: Teks ke Vektor
+      const sampleSentences = [
+        {
+          text: "Sistem rekomendasi tugas akhir di perpustakaan kampus",
+          words: [
+            { w: "sistem", stop: false, weight: 0.42 },
+            { w: "rekomendasi", stop: false, weight: 0.58 },
+            { w: "tugas", stop: false, weight: 0.65 },
+            { w: "akhir", stop: false, weight: 0.65 },
+            { w: "di", stop: true, weight: 0 },
+            { w: "perpustakaan", stop: false, weight: 0.74 },
+            { w: "kampus", stop: false, weight: 0.51 }
+          ]
+        },
+        {
+          text: "Petualangan astronot di luar angkasa dan planet baru",
+          words: [
+            { w: "petualangan", stop: false, weight: 0.54 },
+            { w: "astronot", stop: false, weight: 0.82 },
+            { w: "di", stop: true, weight: 0 },
+            { w: "luar", stop: false, weight: 0.67 },
+            { w: "angkasa", stop: false, weight: 0.79 },
+            { w: "dan", stop: true, weight: 0 },
+            { w: "planet", stop: false, weight: 0.71 },
+            { w: "baru", stop: true, weight: 0 }
+          ]
+        },
+        {
+          text: "Laptop gaming yang ringan untuk mahasiswa sistem informasi",
+          words: [
+            { w: "laptop", stop: false, weight: 0.68 },
+            { w: "gaming", stop: false, weight: 0.77 },
+            { w: "yang", stop: true, weight: 0 },
+            { w: "ringan", stop: false, weight: 0.61 },
+            { w: "untuk", stop: true, weight: 0 },
+            { w: "mahasiswa", stop: false, weight: 0.55 },
+            { w: "sistem", stop: false, weight: 0.49 },
+            { w: "informasi", stop: false, weight: 0.52 }
+          ]
+        }
+      ];
+
+      let selectedSentenceIdx = 0;
+
+      function runTextToVector() {
+        const item = sampleSentences[selectedSentenceIdx];
+        document.getElementById('stage1Output').innerHTML = item.words.map(function (obj) {
+          return '<span class="' + (obj.stop ? 'word-stop' : 'word-keep') + '">' + obj.w + '</span>';
+        }).join('');
+
+        const kept = item.words.filter(function (w) { return !w.stop; });
+        let tableHTML = '<table class="tfidf-table"><tr><th>Kata Kunci</th><th>Bobot TF-IDF</th></tr>';
+        kept.forEach(function (k) {
+          tableHTML += '<tr><td>' + k.w + '</td><td><strong>' + k.weight.toFixed(2) + '</strong></td></tr>';
+        });
+        tableHTML += '</table>';
+        document.getElementById('stage2Output').innerHTML = tableHTML;
+
+        const vecValues = kept.map(function (k) { return k.weight.toFixed(2); }).join(', ');
+        document.getElementById('stage3Output').innerHTML =
+          '<div class="vector-bracket">V = [' + vecValues + ']</div>' +
+          '<p style="font-size:0.84rem; color:var(--text-muted); margin-top:10px;">Kalimat ini resmi menjadi koordinat <strong>' + kept.length + ' dimensi</strong>.</p>';
+      }
+
+      document.querySelectorAll('[data-sentence]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedSentenceIdx = Number(this.getAttribute('data-sentence'));
+          document.querySelectorAll('[data-sentence]').forEach(function (b) { b.classList.remove('active'); });
+          this.classList.add('active');
+          document.getElementById('selectedSentenceBox').textContent = '"' + sampleSentences[selectedSentenceIdx].text + '"';
+          runTextToVector();
+        });
+      });
+
+      document.getElementById('processVecBtn').addEventListener('click', runTextToVector);
+
+      // Slide 4: Cosine Canvas
+      let currentAngle = 10;
+
+      function updateVectorAngle(deg) {
+        currentAngle = Number(deg);
+        document.getElementById('angleSlider').value = currentAngle;
+        document.getElementById('angleDisplay').textContent = currentAngle + '°';
+
+        const rad = (currentAngle * Math.PI) / 180;
+        const pct = Math.round(Math.cos(rad) * 100);
+        document.getElementById('similarityScore').textContent = pct + '%';
+
+        const labelEl = document.getElementById('similarityLabel');
+        if (pct >= 80) {
+          labelEl.textContent = "Sangat Mirip (Arah Hampir Berimpit)";
+          labelEl.style.color = "#059669";
+        } else if (pct >= 45) {
+          labelEl.textContent = "Cukup Mirip (Ada Beberapa Kata Sama)";
+          labelEl.style.color = "#d97706";
+        } else {
+          labelEl.textContent = "Beda Jauh (Topik Tidak Berhubungan)";
+          labelEl.style.color = "#dc2626";
+        }
+
+        drawVectorCanvas();
+      }
+
+      function drawVectorCanvas() {
+        const canvas = document.getElementById('vectorCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const ox = 46;
+        const oy = 245;
+        const len = 205;
+
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(ox, 20);
+        ctx.lineTo(ox, oy);
+        ctx.lineTo(290, oy);
+        ctx.stroke();
+
+        const baseRad = (15 * Math.PI) / 180;
+        const vecBRad = baseRad + ((currentAngle * Math.PI) / 180);
+
+        ctx.fillStyle = "rgba(79, 70, 229, 0.14)";
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.arc(ox, oy, 62, -vecBRad, -baseRad);
+        ctx.closePath();
+        ctx.fill();
+
+        function drawArrow(angleRad, color, label) {
+          const ex = ox + len * Math.cos(angleRad);
+          const ey = oy - len * Math.sin(angleRad);
+
+          ctx.strokeStyle = color;
+          ctx.fillStyle = color;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+
+          const headLen = 11;
+          ctx.beginPath();
+          ctx.moveTo(ex, ey);
+          ctx.lineTo(ex - headLen * Math.cos(angleRad - Math.PI / 6), ey + headLen * Math.sin(angleRad - Math.PI / 6));
+          ctx.lineTo(ex - headLen * Math.cos(angleRad + Math.PI / 6), ey + headLen * Math.sin(angleRad + Math.PI / 6));
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.font = "bold 13px Segoe UI, sans-serif";
+          ctx.fillText(label, ex - 25, ey - 10);
+        }
+
+        drawArrow(baseRad, "#2563eb", "Vektor A (Input)");
+        drawArrow(vecBRad, "#4f46e5", "Vektor B (Item)");
+
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "bold 13px Segoe UI, sans-serif";
+        ctx.fillText("θ = " + currentAngle + "°", ox + 68, oy - 30);
+      }
+
+      document.getElementById('angleSlider').addEventListener('input', function () {
+        updateVectorAngle(this.value);
+      });
+
+      document.querySelectorAll('[data-angle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          updateVectorAngle(this.getAttribute('data-angle'));
+        });
+      });
+
+      // Slide 5: Flow Steps
+      const flowDescriptions = [
+        {
+          title: "1. Panen Metadata Otomatis lewat Protokol OAI-PMH",
+          body: "Sistem menarik judul, kata kunci, dan abstrak ribuan dokumen tugas akhir dari server repositori kampus secara otomatis menggunakan standar <em>Open Archives Initiative Protocol for Metadata Harvesting</em> (OAI-PMH)."
+        },
+        {
+          title: "2. Penghapusan Stop Words Bahasa Indonesia",
+          body: "Kata hubung umum bahasa Indonesia (seperti <em>yang, dan, di, dari, pada, penelitian</em>) dibuang agar sistem hanya berfokus pada kata-kata teknis yang menggambarkan topik skripsi."
+        },
+        {
+          title: "3. Pembentukan Matriks TF-IDF",
+          body: "Setiap kata kunci diberi bobot numerik berdasarkan frekuensi kemunculannya di dokumen tersebut (TF) dibandingkan kelangkaannya di seluruh repositori (IDF) hingga membentuk matriks vektor."
+        },
+        {
+          title: "4. Perhitungan Cosine Similarity untuk Hasil Rekomendasi",
+          body: "Topik minat mahasiswa diubah menjadi vektor lalu dibandingkan sudutnya dengan seluruh dokumen di repositori. Sistem langsung mengurutkan skor tertinggi untuk rekomendasi yang relevan dan cepat."
+        }
+      ];
+
+      function selectFlow(idx) {
+        document.querySelectorAll('[data-flow]').forEach(function (b, i) {
+          b.classList.toggle('active', i === idx);
+        });
+        document.getElementById('flowDetailPanel').innerHTML =
+          '<h3 style="color:var(--primary-dark); margin-bottom:8px;">' + flowDescriptions[idx].title + '</h3>' +
+          '<p>' + flowDescriptions[idx].body + '</p>';
+      }
+
+      document.querySelectorAll('[data-flow]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectFlow(Number(this.getAttribute('data-flow')));
+        });
+      });
+
+      // Slide 6: Live Demo Film
+      const movieDatabase = [
+        { title: "Interstellar (2014)", genre: "Sci-Fi • Luar Angkasa", desc: "sci-fi luar angkasa astronot lubang cacing planet galaksi waktu penyelamatan manusia" },
+        { title: "The Martian (2015)", genre: "Sci-Fi • Bertahan Hidup", desc: "sci-fi luar angkasa astronot terdampar planet mars misi penyelamatan sains" },
+        { title: "Sherlock Holmes (2009)", genre: "Aksi • Detektif Misteri", desc: "aksi detektif misteri investigasi kejahatan london deduksi pertarungan" },
+        { title: "The Batman (2022)", genre: "Aksi • Detektif Kriminal", desc: "aksi detektif misteri penyelidikan kejahatan kota gotham teka-teki malam" },
+        { title: "How to Train Your Dragon", genre: "Animasi • Keluarga", desc: "animasi keluarga petualangan persahabatan naga desa viking terbang" },
+        { title: "Spirited Away (2001)", genre: "Animasi • Fantasi Keluarga", desc: "animasi keluarga petualangan dunia roh fantasi keberanian anak" }
+      ];
+
+      const stopWordsID = new Set(["dan", "di", "ke", "dari", "yang", "untuk", "pada", "dengan", "film", "tentang"]);
+
+      function tokenize(text) {
+        return text.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(function (w) {
+          return w.length > 1 && !stopWordsID.has(w);
+        });
+      }
+
+      function computeCosine(tokensA, tokensB) {
+        const vocab = Array.from(new Set(tokensA.concat(tokensB)));
+        if (vocab.length === 0) return 0;
+
+        const vecA = vocab.map(function (word) { return tokensA.filter(function (w) { return w === word; }).length; });
+        const vecB = vocab.map(function (word) { return tokensB.filter(function (w) { return w === word; }).length; });
+
+        let dot = 0, magA = 0, magB = 0;
+        for (let i = 0; i < vocab.length; i++) {
+          dot += vecA[i] * vecB[i];
+          magA += vecA[i] * vecA[i];
+          magB += vecB[i] * vecB[i];
+        }
+        if (magA === 0 || magB === 0) return 0;
+        return dot / (Math.sqrt(magA) * Math.sqrt(magB));
+      }
+
+      function runMovieDemo() {
+        const rawQuery = document.getElementById('movieQuery').value.trim();
+        const queryTokens = tokenize(rawQuery);
+        const previewEl = document.getElementById('queryVectorPreview');
+        const resultsEl = document.getElementById('movieResults');
+
+        if (queryTokens.length === 0) {
+          previewEl.textContent = "Vektor Query: [0, 0, 0] (Masukkan kata kunci)";
+          resultsEl.innerHTML = '<p style="color:var(--text-muted); margin-top:10px;">Ketik minimal satu kata kunci tema film.</p>';
+          return;
+        }
+
+        const normVal = (1 / Math.sqrt(queryTokens.length)).toFixed(2);
+        const sampleVec = queryTokens.map(function () { return normVal; }).join(', ');
+        previewEl.textContent = 'Token: [' + queryTokens.join(', ') + '] → Vektor: [' + sampleVec + ']';
+
+        const ranked = movieDatabase.map(function (movie) {
+          const movieTokens = tokenize(movie.title + ' ' + movie.genre + ' ' + movie.desc);
+          return { title: movie.title, genre: movie.genre, score: computeCosine(queryTokens, movieTokens) };
+        }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+
+        resultsEl.innerHTML = ranked.map(function (m, idx) {
+          const pct = Math.round(m.score * 100);
+          return '<div class="movie-result"><div><div style="font-weight:700;">#' + (idx + 1) + ' ' + m.title + '</div><div style="font-size:0.84rem; color:var(--text-muted);">' + m.genre + '</div></div><div class="sim-pill">Kemiripan: ' + pct + '%</div></div>';
+        }).join('');
+      }
+
+      document.getElementById('searchMovieBtn').addEventListener('click', runMovieDemo);
+      document.getElementById('movieQuery').addEventListener('keyup', function (e) {
+        if (e.key === 'Enter') runMovieDemo();
+      });
+
+      document.querySelectorAll('[data-movie]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('movieQuery').value = this.getAttribute('data-movie');
+          runMovieDemo();
+        });
+      });
+
+      // Inisialisasi awal semua slide
+      runTextToVector();
+      updateVectorAngle(10);
+      selectFlow(0);
+      runMovieDemo();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>
